@@ -2,16 +2,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-title" content="Cesto">
 <title>Cesto: NBA e Euroliga</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEOklEQVR42u3dS04bURBGYVPqYQaMyR5YFAvL7tgBC8ggUhQZB7Bx963Hd4ZRoH1/TlXdfth+eHx6PgG3EiIAgUAgEAgEAggEAoFAIBBAIBAIBAKBAAKBQCAQCAQQCAQCgUAgEAggEAgEAoFAAIFAICRnE8EfXl/ezv7l568fV/0HAo3WZQ/nCESa2w8xRKaNN3sft7dJG2+YRKCk6lx8Yc002nijIU0XqIo6LRtSsMfrH9qBqkffoxVt1KHRrBHW0p66q9uEqxWN6EBD7Cm33pCmVXceYTPVKTTOgj1aUU+B2FMiDY+0oqlAHhgtkUZIjT2dRxiHkieQSKDXl7eLW8XJDl1c+/+CGi3Q30Q49Kk9qc7LIpU9TuDLBRUlkhrYhN6vN2ddRUJXOPR1e5ZbFTntmezQtb1nrUOR1h77oRIpRYMCbX/mlZnIXFjTBtl3Ns6rmlAkt2fyICuRUrQpVsNrSge6rVB6D7J7XfU5vglV6kBzBlmhlUbpaHo0ofuu4mD5opY9E5pQrZRC+Xr9NQS6V1l4a3OqlDxUj3kCnZVX3Snw6UdRE2jcGfi0awFNRljFJtTjGkQULYV+La1oSjbRIFDBidDmRt7uAu3XRTtNsbopGWEgULW50OlBlH0F2rt/9phipVMywkAgEAgEWrNBKXdjdckN1P2OogOBQCAQCAQCAUkEOvIacaETsYXPsO50LB0IBAKBQCAQCLiSh8enZylABwKBQCAQCLiCvb72++DH3fe4RVDld958dB0IRhgIBAIBBEIngY58qqvQJw0ufPZtp2PpQCAQCAQCgUBAHoGOOcUo92HvS07E9juKDgQCgUAg0IJtkK+8XP77W3WgKh/a2ukj0o0w5BZov/7Z+3vjq6TUpwPVmgttppgRhvQC7dFFO82v0ik16UAVJ0KPKRZ1ywsZMo8G0dQt5QbfX24TjSIC3au8ek/DcimV70DVt6LVX3/UKq8Jm/FaKUW5dPqdCd93FQfXWIwqTSvtINBt6bz/qd7fG3+vlHSgzsOrwYrWCHRtocy8kF0ipcifTu/hda9BtqrGokHKBtm4Efb1onEXNnlKkTmdOcPrO4NsbY1F2gqbac+1Di3v0En3QJPt+f6GepxAZ9HY9xQKKrJFczGUae3ng1V/HNTxFPi+sFX2JHnuMXk/DvZIoK1A7MmfQ0iNQ51HGJKTVyAn8yXSCKmx5ztsJbIbux/KX0IhR6sesYme5lCV9W7lMm0/zmqVSsjX6qZ0oN6tqGhhbNUTb6BR6Z4a0vf6h3ag6q2ox2aug0Bnf4/kJjU7CdhO7UjbkFqePzYUKFtD6n3dYTt1Z5VJQy6db6cx/PsX3UmmgffsttNI7vK+M0+bnEq8KwOZ8UgrCAQCgUAgEEAgEAgEAoEAAoFAIBAIBBAIBAKBQCCAQCAQCAQCgUAAgUAgEAgEAgiEA/gNfmnwkgq/dgQAAAAASUVORK5CYII="><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEOklEQVR42u3dS04bURBGYVPqYQaMyR5YFAvL7tgBC8ggUhQZB7Bx963Hd4ZRoH1/TlXdfth+eHx6PgG3EiIAgUAgEAgEAggEAoFAIBBAIBAIBAKBAAKBQCAQCAQQCAQCgUAgEAggEAgEAoFAAIFAICRnE8EfXl/ezv7l568fV/0HAo3WZQ/nCESa2w8xRKaNN3sft7dJG2+YRKCk6lx8Yc002nijIU0XqIo6LRtSsMfrH9qBqkffoxVt1KHRrBHW0p66q9uEqxWN6EBD7Cm33pCmVXceYTPVKTTOgj1aUU+B2FMiDY+0oqlAHhgtkUZIjT2dRxiHkieQSKDXl7eLW8XJDl1c+/+CGi3Q30Q49Kk9qc7LIpU9TuDLBRUlkhrYhN6vN2ddRUJXOPR1e5ZbFTntmezQtb1nrUOR1h77oRIpRYMCbX/mlZnIXFjTBtl3Ns6rmlAkt2fyICuRUrQpVsNrSge6rVB6D7J7XfU5vglV6kBzBlmhlUbpaHo0ofuu4mD5opY9E5pQrZRC+Xr9NQS6V1l4a3OqlDxUj3kCnZVX3Snw6UdRE2jcGfi0awFNRljFJtTjGkQULYV+La1oSjbRIFDBidDmRt7uAu3XRTtNsbopGWEgULW50OlBlH0F2rt/9phipVMywkAgEAgEWrNBKXdjdckN1P2OogOBQCAQCAQCAUkEOvIacaETsYXPsO50LB0IBAKBQCAQCLiSh8enZylABwKBQCAQCLiCvb72++DH3fe4RVDld958dB0IRhgIBAIBBEIngY58qqvQJw0ufPZtp2PpQCAQCAQCgUBAHoGOOcUo92HvS07E9juKDgQCgUAg0IJtkK+8XP77W3WgKh/a2ukj0o0w5BZov/7Z+3vjq6TUpwPVmgttppgRhvQC7dFFO82v0ik16UAVJ0KPKRZ1ywsZMo8G0dQt5QbfX24TjSIC3au8ek/DcimV70DVt6LVX3/UKq8Jm/FaKUW5dPqdCd93FQfXWIwqTSvtINBt6bz/qd7fG3+vlHSgzsOrwYrWCHRtocy8kF0ipcifTu/hda9BtqrGokHKBtm4Efb1onEXNnlKkTmdOcPrO4NsbY1F2gqbac+1Di3v0En3QJPt+f6GepxAZ9HY9xQKKrJFczGUae3ng1V/HNTxFPi+sFX2JHnuMXk/DvZIoK1A7MmfQ0iNQ51HGJKTVyAn8yXSCKmx5ztsJbIbux/KX0IhR6sesYme5lCV9W7lMm0/zmqVSsjX6qZ0oN6tqGhhbNUTb6BR6Z4a0vf6h3ag6q2ox2aug0Bnf4/kJjU7CdhO7UjbkFqePzYUKFtD6n3dYTt1Z5VJQy6db6cx/PsX3UmmgffsttNI7vK+M0+bnEq8KwOZ8UgrCAQCgUAgEEAgEAgEAoEAAoFAIBAIBBAIBAKBQCCAQCAQCAQCgUAAgUAgEAgEAgiEA/gNfmnwkgq/dgQAAAAASUVORK5CYII=">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#101a2e);--card:light-dark(#fff,#1a2742);--ac:light-dark(#b84a00,#ff9a4d)}
-body{background:var(--bg);font:15px system-ui,sans-serif;max-width:46rem;margin:auto;padding:1rem}
-button{font:inherit;padding:.5rem 1rem;margin-right:.5rem;border:2px solid var(--ac);background:none;border-radius:2rem}
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0d1628);--card:light-dark(#fff,#17233d);--alt:light-dark(#f2f4f8,#1d2b49);--ac:light-dark(#b84a00,#ff9a4d);--up:light-dark(#137a3b,#5fd68b);--down:light-dark(#b3261e,#ff8a80)}
+body{background:var(--bg);font:15px Barlow,system-ui,sans-serif;max-width:52rem;margin:auto;padding:1rem}
+body.eu{--ac:light-dark(#0b62b8,#62b0ff)}
+h1,h2,.sc b,.n{font-family:'Barlow Condensed',Impact,sans-serif}
+h1{font-size:2.8rem;margin:0;border-bottom:4px solid var(--ac)}
+h2{font-size:1.4rem;margin:1.4rem 0 .5rem}
+button{font:600 1rem Barlow,sans-serif;padding:.5rem 1.4rem;margin-right:.5rem;border:2px solid var(--ac);background:none;color:inherit;border-radius:2rem;cursor:pointer}
 button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
-details{background:var(--card);margin:.6rem 0;padding:.8rem;border-radius:.6rem}
-summary{font-weight:700;cursor:pointer}
-.s{overflow-x:auto}td,th{white-space:nowrap}table{width:100%;border-collapse:collapse;margin-top:.8rem}
-td,th{text-align:right;padding:.25rem}td:first-child,th:first-child{text-align:left}
+details{background:var(--card);margin:.7rem 0;padding:.9rem 1rem;border-radius:.8rem}
+details[open]{border-top:4px solid var(--ac)}
+summary{cursor:pointer;font-weight:600}
+.sc{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1.1rem;opacity:.65}
+.sc b{font-size:2rem}
+.sc.w{opacity:1}.sc.w b{color:var(--ac)}
+.best{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem;margin-top:.8rem}
+.best div{background:var(--alt);border-radius:.6rem;padding:.7rem}
+.n{font-size:2.2rem;color:var(--ac);display:block}
 small{display:block;font-weight:400;opacity:.75}
+.s{overflow-x:auto;margin-top:1rem}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:right;padding:.35rem .45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{border-bottom:2px solid var(--ac)}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+tr:nth-child(odd) td{background:var(--alt)}
+.up{color:var(--up)}.down{color:var(--down)}
 </style>
 <h1>Cesto</h1><p id="up">A carregar…</p><nav id="nav"></nav><main id="main"></main>
 <details><summary>Legenda e cálculos</summary>
@@ -25,7 +43,7 @@ small{display:block;font-weight:400;opacity:.75}
 </details>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const pm=v=>v==null?'–':v>0?'+'+v:v;
+const pm=v=>v==null?'–':`<span class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${v}</span>`;
 const v=x=>x??'–';
 const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
 const imp=p=>Math.round((p.pir+0.3*(p.pm||0))*10)/10;
@@ -33,14 +51,17 @@ const cols=[['Min',p=>v(p.min)],['Pts',p=>p.pts],['Res',p=>p.reb],['Ast',p=>p.as
 ['LC',p=>v(p.fgm)+'/'+v(p.fga)],['3P',p=>v(p.m3)+'/'+v(p.a3)],['LL',p=>v(p.ftm)+'/'+v(p.fta)],['eFG%',p=>pct(p.fgm+0.5*p.m3,p.fga)],['TS%',p=>pct(p.pts,2*(p.fga+0.44*p.fta))],
 ['+/-',p=>pm(p.pm)],['PIR',p=>p.pir],['Imp',p=>imp(p)]];
 const table=t=>`<div class="s"><table><tr><th>${esc(t.n)}${cols.map(c=>'<th>'+c[0]).join('')}</tr>${[...t.p].sort((a,b)=>imp(b)-imp(a)).map(p=>`<tr><td>${esc(p.n)}${cols.map(c=>'<td>'+c[1](p)).join('')}`).join('')}</table></div>`;
-const destaques=m=>'<p><b>Mais impacto</b></p><ol>'+m.teams.flatMap(t=>t.p.map(p=>({...p,team:t.n}))).sort((a,b)=>imp(b)-imp(a)).slice(0,3).map(p=>`<li>${esc(p.n)} (${esc(p.team)}): ${p.pts} pts, ${p.reb} res, ${p.ast} ast, +/- ${pm(p.pm)}, impacto ${imp(p)}`).join('')+'</ol>';
+const destaques=m=>'<div class="best">'+m.teams.flatMap(t=>t.p.map(p=>({...p,team:t.n}))).sort((a,b)=>imp(b)-imp(a)).slice(0,3).map(p=>`<div><span class="n">${imp(p)}<small>impacto</small></span><b>${esc(p.n)}</b><small>${esc(p.team)}</small>${p.pts} pts, ${p.reb} res, ${p.ast} ast, ${pm(p.pm)}</div>`).join('')+'</div>';
+const jogo=m=>{const [a,b]=m.teams;const linha=(t,o)=>`<span class="sc${t.s>o.s?' w':''}"><span>${esc(t.n)}</span><b>${t.s}</b></span>`;
+ return `<details><summary>${linha(a,b)}${linha(b,a)}</summary>${destaques(m)}${table(a)}${table(b)}</details>`};
 let D;
 function show(l){
+ document.body.className=l=='NBA'?'':'eu';
  [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==l));
  const g=D[l];
- main.innerHTML=(l=='NBA'?'<p><small>PIR da NBA aproximado: não inclui faltas sofridas nem lançamentos desarmados.</small></p>':'')+(!g?'<p>A fonte de dados falhou na última atualização.</p>':!g.length?'<p>Sem jogos recentes.</p>':[...g].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>{
-  const [a,b]=m.teams,best=[...a.p,...b.p].sort((x,y)=>y.pir-x.pir)[0];
-  return `<details><summary>${esc(a.n)} ${a.s}, ${esc(b.n)} ${b.s}<small>${m.date.split('-').reverse().join('/')}${best?`. Melhor: ${esc(best.n)}, PIR ${best.pir}`:''}</small></summary>${destaques(m)}${table(a)}${table(b)}</details>`}).join(''));
+ if(!g||!g.length){main.innerHTML=g?'<p>Sem jogos recentes.</p>':'<p>A fonte de dados falhou na última atualização.</p>';return}
+ const dias=[...new Set(g.map(m=>m.date))].sort().reverse();
+ main.innerHTML=(l=='NBA'?'<small>PIR da NBA aproximado: não inclui faltas sofridas nem lançamentos desarmados.</small>':'')+dias.map(d=>`<h2>${new Date(d+'T12:00').toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})}</h2>`+g.filter(m=>m.date==d).map(jogo).join('')).join('');
 }
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  D=d;up.textContent='Atualizado em '+new Date(d.updated).toLocaleString('pt-PT');
