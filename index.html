@@ -9,22 +9,38 @@ button{font:inherit;padding:.5rem 1rem;margin-right:.5rem;border:2px solid var(-
 button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
 details{background:var(--card);margin:.6rem 0;padding:.8rem;border-radius:.6rem}
 summary{font-weight:700;cursor:pointer}
-table{width:100%;border-collapse:collapse;margin-top:.8rem}
+.s{overflow-x:auto}td,th{white-space:nowrap}table{width:100%;border-collapse:collapse;margin-top:.8rem}
 td,th{text-align:right;padding:.25rem}td:first-child,th:first-child{text-align:left}
 small{display:block;font-weight:400;opacity:.75}
 </style>
 <h1>Cesto</h1><p id="up">A carregar…</p><nav id="nav"></nav><main id="main"></main>
+<details><summary>Legenda e cálculos</summary>
+<p><b>Min</b> minutos. <b>Pts</b> pontos. <b>Res</b> ressaltos. <b>Ast</b> assistências. <b>Rb</b> roubos de bola. <b>DL</b> desarmes de lançamento. <b>TO</b> perdas de bola.</p>
+<p><b>LC</b> lançamentos de campo, <b>3P</b> triplos, <b>LL</b> lances livres (convertidos/tentados).</p>
+<p><b>eFG%</b> eficácia de lançamento que valoriza o triplo: (LC convertidos + 0,5 × triplos) ÷ LC tentados.</p>
+<p><b>TS%</b> eficácia total, com lances livres: Pts ÷ (2 × (LC tentados + 0,44 × LL tentados)).</p>
+<p><b>+/-</b> diferença de pontos da equipa enquanto o jogador esteve em campo.</p>
+<p><b>PIR</b> (índice de rendimento): Pts + Res + Ast + Rb + DL + faltas sofridas − lançamentos falhados − TO − lançamentos desarmados − faltas cometidas. Na NBA não inclui faltas sofridas nem lançamentos desarmados.</p>
+<p><b>Imp</b> (impacto, fórmula própria deste site): PIR + 0,3 × (+/-). Favorece quem joga na equipa vencedora e não é uma estatística oficial.</p>
+</details>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const pm=v=>v==null?'–':v>0?'+'+v:v;
-const table=t=>`<table><tr><th>${esc(t.n)}<th>Pts<th>Res<th>Ast<th>+/-<th>PIR</tr>${[...t.p].sort((a,b)=>b.pir-a.pir).map(p=>`<tr><td>${esc(p.n)}<td>${p.pts}<td>${p.reb}<td>${p.ast}<td>${pm(p.pm)}<td><b>${p.pir}</b>`).join('')}</table>`;
+const v=x=>x??'–';
+const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–';
+const imp=p=>Math.round((p.pir+0.3*(p.pm||0))*10)/10;
+const cols=[['Min',p=>v(p.min)],['Pts',p=>p.pts],['Res',p=>p.reb],['Ast',p=>p.ast],['Rb',p=>v(p.stl)],['DL',p=>v(p.blk)],['TO',p=>v(p.tov)],
+['LC',p=>v(p.fgm)+'/'+v(p.fga)],['3P',p=>v(p.m3)+'/'+v(p.a3)],['LL',p=>v(p.ftm)+'/'+v(p.fta)],['eFG%',p=>pct(p.fgm+0.5*p.m3,p.fga)],['TS%',p=>pct(p.pts,2*(p.fga+0.44*p.fta))],
+['+/-',p=>pm(p.pm)],['PIR',p=>p.pir],['Imp',p=>imp(p)]];
+const table=t=>`<div class="s"><table><tr><th>${esc(t.n)}${cols.map(c=>'<th>'+c[0]).join('')}</tr>${[...t.p].sort((a,b)=>imp(b)-imp(a)).map(p=>`<tr><td>${esc(p.n)}${cols.map(c=>'<td>'+c[1](p)).join('')}`).join('')}</table></div>`;
+const top=m=>'<p><b>Mais impacto</b></p><ol>'+m.teams.flatMap(t=>t.p.map(p=>({...p,team:t.n}))).sort((a,b)=>imp(b)-imp(a)).slice(0,3).map(p=>`<li>${esc(p.n)} (${esc(p.team)}): ${p.pts} pts, ${p.reb} res, ${p.ast} ast, +/- ${pm(p.pm)}, impacto ${imp(p)}`).join('')+'</ol>';
 let D;
 function show(l){
  [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==l));
  const g=D[l];
  main.innerHTML=(l=='NBA'?'<p><small>PIR da NBA aproximado: não inclui faltas sofridas nem lançamentos desarmados.</small></p>':'')+(!g?'<p>A fonte de dados falhou na última atualização.</p>':!g.length?'<p>Sem jogos recentes.</p>':[...g].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>{
   const [a,b]=m.teams,best=[...a.p,...b.p].sort((x,y)=>y.pir-x.pir)[0];
-  return `<details><summary>${esc(a.n)} ${a.s}, ${esc(b.n)} ${b.s}<small>${m.date.split('-').reverse().join('/')}${best?`. Melhor: ${esc(best.n)}, PIR ${best.pir}`:''}</small></summary>${table(a)}${table(b)}</details>`}).join(''));
+  return `<details><summary>${esc(a.n)} ${a.s}, ${esc(b.n)} ${b.s}<small>${m.date.split('-').reverse().join('/')}${best?`. Melhor: ${esc(best.n)}, PIR ${best.pir}`:''}</small></summary>${top(m)}${table(a)}${table(b)}</details>`}).join(''));
 }
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  D=d;up.textContent='Atualizado em '+new Date(d.updated).toLocaleString('pt-PT');

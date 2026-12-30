@@ -31,7 +31,9 @@ def nba():
                     pir = (num("points") + num("rebounds") + num("assists") + num("steals") + num("blocks")
                            - (fga - fgm) - (fta - ftm) - num("turnovers") - num("fouls"))
                     players.append(dict(n=a["athlete"]["displayName"], pts=num("points"), reb=num("rebounds"),
-                                        ast=num("assists"), pm=num("plusMinus"), pir=pir))
+                                        ast=num("assists"), pm=num("plusMinus"), pir=pir,
+                                        min=s["minutes"], stl=num("steals"), blk=num("blocks"), tov=num("turnovers"),
+                                        fgm=fgm, fga=fga, m3=pair("threePointFieldGoals")[0], a3=pair("threePointFieldGoals")[1], ftm=ftm, fta=fta))
                 teams.append(dict(n=t["team"]["displayName"], s=score[t["team"]["id"]], p=players))
             out.append(dict(date=day.isoformat(), teams=teams))
         days += bool(events)
@@ -55,7 +57,12 @@ def euroleague():
         teams = []
         for side, t in zip(("local", "road"), box["Stats"]):
             players = [dict(n=p["Player"], pts=p["Points"], reb=p["TotalRebounds"], ast=p["Assistances"],
-                            pm=p.get("Plusminus"), pir=p["Valuation"])
+                            pm=p.get("Plusminus"), pir=p["Valuation"],
+                            min=p.get("Minutes"), stl=p.get("Steals"), blk=p.get("BlocksFavour"), tov=p.get("Turnovers"),
+                            fgm=(p.get("FieldGoalsMade2") or 0) + (p.get("FieldGoalsMade3") or 0),
+                            fga=(p.get("FieldGoalsAttempted2") or 0) + (p.get("FieldGoalsAttempted3") or 0),
+                            m3=p.get("FieldGoalsMade3"), a3=p.get("FieldGoalsAttempted3"),
+                            ftm=p.get("FreeThrowsMade"), fta=p.get("FreeThrowsAttempted"))
                        for p in t["PlayersStats"] if str(p.get("Minutes")).strip() not in ("DNP", "None", "")]
             teams.append(dict(n=g[side]["club"]["name"], s=g[side]["score"], p=players))
         out.append(dict(date=day(g), teams=teams))
