@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-PT"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Cesto">
+<title>Cesto: NBA e Euroliga</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f6,#101a2e);--card:light-dark(#fff,#1a2742);--ac:light-dark(#b84a00,#ff9a4d)}
+body{background:var(--bg);font:15px system-ui,sans-serif;max-width:46rem;margin:auto;padding:1rem}
+button{font:inherit;padding:.5rem 1rem;margin-right:.5rem;border:2px solid var(--ac);background:none;border-radius:2rem}
+button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+details{background:var(--card);margin:.6rem 0;padding:.8rem;border-radius:.6rem}
+summary{font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:.8rem}
+td,th{text-align:right;padding:.25rem}td:first-child,th:first-child{text-align:left}
+small{display:block;font-weight:400;opacity:.75}
+</style>
+<h1>Cesto</h1><p id="up">A carregar…</p><nav id="nav"></nav><main id="main"></main>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const pm=v=>v==null?'–':v>0?'+'+v:v;
+const table=t=>`<table><tr><th>${esc(t.n)}<th>Pts<th>Res<th>Ast<th>+/-<th>PIR</tr>${[...t.p].sort((a,b)=>b.pir-a.pir).map(p=>`<tr><td>${esc(p.n)}<td>${p.pts}<td>${p.reb}<td>${p.ast}<td>${pm(p.pm)}<td><b>${p.pir}</b>`).join('')}</table>`;
+let D;
+function show(l){
+ [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==l));
+ const g=D[l];
+ main.innerHTML=!g?'<p>A fonte de dados falhou na última atualização.</p>':!g.length?'<p>Sem jogos recentes.</p>':[...g].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>{
+  const [a,b]=m.teams,best=[...a.p,...b.p].sort((x,y)=>y.pir-x.pir)[0];
+  return `<details><summary>${esc(a.n)} ${a.s}, ${esc(b.n)} ${b.s}<small>${m.date.split('-').reverse().join('/')}${best?`. Melhor: ${esc(best.n)}, PIR ${best.pir}`:''}</small></summary>${table(a)}${table(b)}</details>`}).join('');
+}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ D=d;up.textContent='Atualizado em '+new Date(d.updated).toLocaleString('pt-PT');
+ for(const l of ['NBA','Euroliga']){const b=document.createElement('button');b.textContent=l;b.onclick=()=>show(l);nav.append(b)}
+ show('NBA');
+}).catch(()=>up.textContent='Ainda não há dados. Corre o workflow no GitHub.');
+</script></html>
