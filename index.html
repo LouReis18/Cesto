@@ -33,14 +33,14 @@ const cols=[['Min',p=>v(p.min)],['Pts',p=>p.pts],['Res',p=>p.reb],['Ast',p=>p.as
 ['LC',p=>v(p.fgm)+'/'+v(p.fga)],['3P',p=>v(p.m3)+'/'+v(p.a3)],['LL',p=>v(p.ftm)+'/'+v(p.fta)],['eFG%',p=>pct(p.fgm+0.5*p.m3,p.fga)],['TS%',p=>pct(p.pts,2*(p.fga+0.44*p.fta))],
 ['+/-',p=>pm(p.pm)],['PIR',p=>p.pir],['Imp',p=>imp(p)]];
 const table=t=>`<div class="s"><table><tr><th>${esc(t.n)}${cols.map(c=>'<th>'+c[0]).join('')}</tr>${[...t.p].sort((a,b)=>imp(b)-imp(a)).map(p=>`<tr><td>${esc(p.n)}${cols.map(c=>'<td>'+c[1](p)).join('')}`).join('')}</table></div>`;
-const top=m=>'<p><b>Mais impacto</b></p><ol>'+m.teams.flatMap(t=>t.p.map(p=>({...p,team:t.n}))).sort((a,b)=>imp(b)-imp(a)).slice(0,3).map(p=>`<li>${esc(p.n)} (${esc(p.team)}): ${p.pts} pts, ${p.reb} res, ${p.ast} ast, +/- ${pm(p.pm)}, impacto ${imp(p)}`).join('')+'</ol>';
+const destaques=m=>'<p><b>Mais impacto</b></p><ol>'+m.teams.flatMap(t=>t.p.map(p=>({...p,team:t.n}))).sort((a,b)=>imp(b)-imp(a)).slice(0,3).map(p=>`<li>${esc(p.n)} (${esc(p.team)}): ${p.pts} pts, ${p.reb} res, ${p.ast} ast, +/- ${pm(p.pm)}, impacto ${imp(p)}`).join('')+'</ol>';
 let D;
 function show(l){
  [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==l));
  const g=D[l];
  main.innerHTML=(l=='NBA'?'<p><small>PIR da NBA aproximado: não inclui faltas sofridas nem lançamentos desarmados.</small></p>':'')+(!g?'<p>A fonte de dados falhou na última atualização.</p>':!g.length?'<p>Sem jogos recentes.</p>':[...g].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>{
   const [a,b]=m.teams,best=[...a.p,...b.p].sort((x,y)=>y.pir-x.pir)[0];
-  return `<details><summary>${esc(a.n)} ${a.s}, ${esc(b.n)} ${b.s}<small>${m.date.split('-').reverse().join('/')}${best?`. Melhor: ${esc(best.n)}, PIR ${best.pir}`:''}</small></summary>${top(m)}${table(a)}${table(b)}</details>`}).join(''));
+  return `<details><summary>${esc(a.n)} ${a.s}, ${esc(b.n)} ${b.s}<small>${m.date.split('-').reverse().join('/')}${best?`. Melhor: ${esc(best.n)}, PIR ${best.pir}`:''}</small></summary>${destaques(m)}${table(a)}${table(b)}</details>`}).join(''));
 }
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  D=d;up.textContent='Atualizado em '+new Date(d.updated).toLocaleString('pt-PT');
