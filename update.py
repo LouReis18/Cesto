@@ -49,16 +49,17 @@ def euroleague():
     day = lambda g: (g.get("utcDate") or g.get("date"))[:10]
     recent = sorted({day(g) for g in games})[-3:]
     fotos = {}
-    try:
-        res = get(f"https://api-live.euroleague.net/v2/competitions/E/seasons/{season}/people")
-        for x in (res.get("data", []) if isinstance(res, dict) else res):
-            person = x.get("person") or {}
-            pics = x.get("images") or person.get("images") or {}
-            url = pics.get("headshot") or pics.get("action")
-            if url:
-                fotos[str(person.get("code", "")).strip().lstrip("P")] = url
-    except Exception as e:
-        print("Fotos da Euroliga falharam:", repr(e))
+    for year in range(int(season[1:]), int(season[1:]) - 3, -1):
+        try:
+            res = get(f"https://api-live.euroleague.net/v2/competitions/E/seasons/E{year}/people")
+            for x in (res.get("data", []) if isinstance(res, dict) else res):
+                person = x.get("person") or {}
+                pics = x.get("images") or person.get("images") or {}
+                url = pics.get("headshot") or pics.get("action")
+                if url:
+                    fotos.setdefault(str(person.get("code", "")).strip().lstrip("P"), url)
+        except Exception as e:
+            print("Fotos", year, "falharam:", repr(e))
     print("Fotos da Euroliga:", len(fotos))
     out = []
     for g in games:
@@ -78,6 +79,7 @@ def euroleague():
                        for p in t["PlayersStats"] if str(p.get("Minutes")).strip() not in ("DNP", "None", "")]
             teams.append(dict(logo=(g[side]["club"].get("images") or {}).get("crest"), n=g[side]["club"]["name"], s=g[side]["score"], p=players))
         out.append(dict(date=day(g), teams=teams))
+    print("Sem foto:", sorted({p["n"] for m in out for t in m["teams"] for p in t["p"] if not p["img"]}))
     return out
 
 data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat()}

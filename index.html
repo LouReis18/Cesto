@@ -37,6 +37,8 @@ body>details{margin-top:2rem}
 .cara{width:3.4rem;height:3.4rem;border-radius:50%;object-fit:cover;object-position:top;background:var(--line);flex:none}
 .mini{width:1.7rem;height:1.7rem;border-radius:50%;object-fit:cover;object-position:top;vertical-align:middle;margin-right:.4rem}
 .sc i:has(img){background:#fff}.logo{width:1.6rem;height:1.6rem;object-fit:contain}
+.foto{position:relative;display:inline-grid;place-items:center;border-radius:50%;background:var(--line);font-size:.65rem;font-weight:700;overflow:hidden}
+.foto img{position:absolute;inset:0;margin:0;background:var(--line)}
 </style>
 <header><h1>Cesto</h1><nav id="nav"></nav></header><p id="up">A carregar…</p><main id="main"></main>
 <details><summary>Legenda e cálculos</summary>
@@ -58,8 +60,9 @@ const cols=[['Min',p=>v(p.min)],['Pts',p=>p.pts],['Res',p=>p.reb],['Ast',p=>p.as
 ['LC',p=>v(p.fgm)+'/'+v(p.fga)],['3P',p=>v(p.m3)+'/'+v(p.a3)],['LL',p=>v(p.ftm)+'/'+v(p.fta)],['eFG%',p=>pct(p.fgm+0.5*p.m3,p.fga)],['TS%',p=>pct(p.pts,2*(p.fga+0.44*p.fta))],
 ['+/-',p=>pm(p.pm)],['PIR',p=>p.pir],['Imp',p=>imp(p)]];
 const pic=(u,c)=>u?`<img class="${c}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
-const table=t=>`<div class="s"><table><tr><th>${esc(t.n)}${cols.map(c=>'<th>'+c[0]).join('')}</tr>${[...t.p].sort((a,b)=>imp(b)-imp(a)).map(p=>`<tr><td>${pic(p.img,'mini')}${esc(p.n)}${cols.map(c=>'<td>'+c[1](p)).join('')}`).join('')}</table></div>`;
-const destaques=m=>'<div class="best">'+m.teams.flatMap(t=>t.p.map(p=>({...p,team:t.n}))).sort((a,b)=>imp(b)-imp(a)).slice(0,3).map(p=>`<div><span class="n" title="Impacto">${imp(p)}</span>${pic(p.img,'cara')}<span><b>${esc(p.n)}</b><small>${esc(p.team)}</small><small>${p.pts} pts, ${p.reb} res, ${p.ast} ast, ${pm(p.pm)}</small></span></div>`).join('')+'</div>';
+const foto=(p,c)=>`<span class="foto ${c}">${esc(p.n.split(/[ ,]+/).map(w=>w[0]).join('').slice(0,2))}${pic(p.img,c)}</span>`;
+const table=t=>`<div class="s"><table><tr><th>${esc(t.n)}${cols.map(c=>'<th>'+c[0]).join('')}</tr>${[...t.p].sort((a,b)=>imp(b)-imp(a)).map(p=>`<tr><td>${foto(p,'mini')}${esc(p.n)}${cols.map(c=>'<td>'+c[1](p)).join('')}`).join('')}</table></div>`;
+const destaques=m=>'<div class="best">'+m.teams.flatMap(t=>t.p.map(p=>({...p,team:t.n}))).sort((a,b)=>imp(b)-imp(a)).slice(0,3).map(p=>`<div><span class="n" title="Impacto">${imp(p)}</span>${foto(p,'cara')}<span><b>${esc(p.n)}</b><small>${esc(p.team)}</small><small>${p.pts} pts, ${p.reb} res, ${p.ast} ast, ${pm(p.pm)}</small></span></div>`).join('')+'</div>';
 const sigla=n=>esc(n.split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase());
 const jogo=m=>{const [a,b]=m.teams;const linha=(t,o)=>`<div class="sc${t.s>o.s?' w':''}"><i>${t.logo?pic(t.logo,'logo'):sigla(t.n)}</i><span>${esc(t.n)}</span><b>${t.s}</b></div>`;
  return `<details><summary><div class="fim">Final</div>${linha(a,b)}${linha(b,a)}</summary>${destaques(m)}${table(a)}${table(b)}</details>`};
