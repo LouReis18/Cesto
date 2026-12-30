@@ -1,31 +1,42 @@
 import json, urllib.request, datetime
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.nba.com/", "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 def nba():
-    base = "https://cdn.nba.com/static/json/"
-    days = get(base + "staticData/scheduleLeagueV2.json")["leagueSchedule"]["gameDates"]
-    done = [[g for g in d["games"] if g["gameStatus"] == 3] for d in days]
-    out = []
-    for games in [x for x in done if x][-3:]:
-        for g in games:
-            b = get(f"{base}liveData/boxscore/boxscore_{g['gameId']}.json")["game"]
+    base = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/"
+    out, days = [], 0
+    for back in range(10):
+        day = datetime.date.today() - datetime.timedelta(days=back)
+        events = get(f"{base}scoreboard?dates={day:%Y%m%d}").get("events", [])
+        events = [e for e in events if e["status"]["type"]["completed"]]
+        for e in events:
+            d = get(f"{base}summary?event={e['id']}")
+            comp = d["header"]["competitions"][0]["competitors"]
+            score = {c["id"]: int(c["score"]) for c in comp}
+            home = next(c["id"] for c in comp if c["homeAway"] == "home")
             teams = []
-            for t in (b["homeTeam"], b["awayTeam"]):
-                players = []
-                for p in t["players"]:
-                    if p.get("played") != "1":
+            for t in sorted(d["boxscore"]["players"], key=lambda t: t["team"]["id"] != home):
+                block, players = t["statistics"][0], []
+                for a in block["athletes"]:
+                    if a.get("didNotPlay") or not a.get("stats"):
                         continue
-                    s = p["statistics"]
-                    pir = (s["points"] + s["reboundsTotal"] + s["assists"] + s["steals"] + s["blocks"] + s["foulsDrawn"]
-                           - (s["fieldGoalsAttempted"] - s["fieldGoalsMade"]) - (s["freeThrowsAttempted"] - s["freeThrowsMade"])
-                           - s["turnovers"] - s["blocksReceived"] - s["foulsPersonal"])
-                    players.append(dict(n=p["name"], pts=s["points"], reb=s["reboundsTotal"], ast=s["assists"], pm=int(s["plusMinusPoints"]), pir=pir))
-                teams.append(dict(n=t["teamCity"] + " " + t["teamName"], s=t["score"], p=players))
-            out.append(dict(date=b["gameEt"][:10], teams=teams))
+                    s = dict(zip(block["keys"], a["stats"]))
+                    num = lambda k: int(s[k])
+                    pair = lambda k: [int(x) for x in s[f"{k}Made-{k}Attempted"].split("-")]
+                    fgm, fga = pair("fieldGoals")
+                    ftm, fta = pair("freeThrows")
+                    pir = (num("points") + num("rebounds") + num("assists") + num("steals") + num("blocks")
+                           - (fga - fgm) - (fta - ftm) - num("turnovers") - num("fouls"))
+                    players.append(dict(n=a["athlete"]["displayName"], pts=num("points"), reb=num("rebounds"),
+                                        ast=num("assists"), pm=num("plusMinus"), pir=pir))
+                teams.append(dict(n=t["team"]["displayName"], s=score[t["team"]["id"]], p=players))
+            out.append(dict(date=day.isoformat(), teams=teams))
+        days += bool(events)
+        if days == 3:
+            break
     return out
 
 def euroleague():
